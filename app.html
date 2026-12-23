@@ -3045,7 +3045,7 @@ body[data-r35] #meBtn .hdr__pts{background:var(--v2-grad)!important;-webkit-back
 body[data-r35] .hdr__ag{border-color:rgba(20,18,43,.12)!important;background:#fff!important;color:var(--v2-ink)!important}
 body[data-r35] .hdr__login{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(20,18,43,.14)!important;color:var(--v2-ink)!important}
 /* hidden in v3.5, kept in the file */
-body[data-r35] #parts,body[data-r35] #passport,body[data-r35] #faq,body[data-r35] #coins,body[data-r35] #dream33,body[data-r35] .g34__c,body[data-r35] .hero__dots,body[data-r35] #campSwitch,body[data-r35] #homeSwitch{display:none!important}
+body[data-r35] #parts,body[data-r35] #passport,body[data-r35] #faq,body[data-r35] #dream33,body[data-r35] .g34__c,body[data-r35] .hero__dots,body[data-r35] #campSwitch,body[data-r35] #homeSwitch{display:none!important}
 body[data-r35][data-user="member"] #hero{display:none!important}
 /* 1 · the hero: a soft brand wash, a big question, the tabs and the search, then one action */
 body[data-r35] .search{padding-top:88px!important;padding-bottom:0!important;background:radial-gradient(120% 70% at 100% 0,rgba(130,74,234,.13),transparent 60%),radial-gradient(90% 60% at 0 10%,rgba(236,72,153,.09),transparent 60%),linear-gradient(180deg,#F7F4FF 0,#fff 620px)!important}
@@ -3172,6 +3172,7 @@ body[data-r35] .cc35__f .cc35__l{font-size:24px}
 body[data-r35] .cc35__fine{font-size:11px}
 
 body[data-r35] .cc35__f .cc35__l{align-self:flex-start!important}   /* ₪0 on the right, like the Wolt logo (designer, 2026-12-23) */
+body[data-r35][data-user="member"] #coins{display:none!important}
 </style>
 </head>
 <body data-r34>
@@ -6415,6 +6416,7 @@ void main(){
     hero.after(jg);   // the join button sits under the card section (designer, 2026-12-23)
     let at = srch; if (m && mine) { srch.after(mine); at = mine; }
     at.after(g34); g34.after(as); as.after(sr); sr.after(pk); pk.after(sh);
+    const co = $('coins'); if (co) sh.after(co);                 // the falling points close the page, signed out only (designer, 2026-12-23)
   };
   const prev = window.__placePerks; window.__placePerks = () => { if (prev) prev(); place(); };
   addEventListener('flyall:ver', () => setTimeout(place, 0)); place();
