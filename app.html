@@ -2130,6 +2130,22 @@ body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero_
 body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__tx h2{order:1}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__proof{order:2;margin-top:10px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__join{order:3;margin-top:14px}
+/* v3.4 round 6 (designer, 2026-12-23): the photo fades to white at the bottom, and the search (tabs and field) sits on that fade.
+   The tabs turn dark on the light ground; the chosen one is violet with a short gradient bar under it */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero{height:410px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s::after{background:linear-gradient(180deg,rgba(255,255,255,0) 46%,rgba(255,255,255,.55) 64%,rgba(255,255,255,.92) 76%,#fff 86%),linear-gradient(180deg,rgba(8,10,24,.66) 0%,rgba(8,10,24,.5) 45%,rgba(8,10,24,.2) 70%)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{top:70px;bottom:auto}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-116px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tabs{height:52px;padding:0 4px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected]{border-radius:0;background:none;color:var(--v2-ink-2,#5A6272);text-shadow:none;font-weight:500}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] svg{stroke:var(--v2-ink-2,#5A6272)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]{background:none;color:var(--v2-violet,#4B3BB0);font-weight:600}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"] svg{stroke:var(--v2-violet,#4B3BB0)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]::after{content:'';position:absolute;bottom:0;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:3px;background:var(--v2-grad)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[data-tab="car"][aria-selected]{color:#8A90A0}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[data-tab="car"][aria-selected] svg{stroke:#8A90A0}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .spanel{margin-top:12px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{top:-15px;left:50%;transform:translateX(-50%)}
 /* 3. no shortcut tiles under the search box */
 body[data-r34] .qtiles{display:none!important}
 body[data-r34]:not([data-user="member"]) .search .parts{margin-top:40px}
