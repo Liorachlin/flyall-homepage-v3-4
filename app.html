@@ -2148,9 +2148,15 @@ body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .spanel{margin-
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{top:-16px;left:50%;transform:translateX(-50%);padding:2px 7px;background:var(--v2-violet,#4B3BB0);font-size:10.5px}   /* solid violet: white on it is 8.2:1 */
 /* v3.4 round 7 (designer, 2026-12-23): each tab in a box with rounded corners and a very light stroke, after Booking.com; the chosen one tinted violet */
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-124px}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tabs{height:60px;gap:8px;padding:0 16px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tabs{height:60px;gap:6px;padding:0 16px;justify-content:flex-start;overflow-x:auto;overflow-y:visible;scrollbar-width:none}   /* (designer) air inside each box, tight between them: room for more products later */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected]{flex:none;height:60px;padding:0 18px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tabs.tabs{height:auto;padding:10px 16px 0}   /* room above for the "בקרוב" tag: a scrolling row clips what sticks out */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox.sbox{margin-top:-134px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon.tab__soon{top:-9px;left:50%;transform:translateX(-50%)}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected]{gap:5px;border:1px solid rgba(20,18,43,.1);border-radius:14px;background:rgba(255,255,255,.78)}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]{border-color:#CFC6F5;background:#F5F2FF}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]{border-color:#CFC6F5;background:#fff;font-weight:700}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"] svg{stroke-width:2.4}   /* (designer) the chosen tab: bolder text and icon on white */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected]{background:#fff}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]::after{display:none}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{top:-8px;left:-4px;transform:none}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .search .parts{margin-top:48px}   /* (designer, 2026-12-23) more air between the search and "עוד בכסף FlyAll שלך" */
@@ -2310,6 +2316,8 @@ html.gx-open,html.gx-open body{overflow:hidden}
 /* (designer, 2026-12-21) the Masibta cat is shown whole: the square art sits inside the card's photo on its own violet, not cropped */
 [data-rev="3.3"] .plc__c .pr__ph:has(img[src*="perk-masibta"]){background:linear-gradient(90deg,#5559E2,#8C5DE7)}
 [data-rev="3.3"] .plc__c .pr__ph img[src*="perk-masibta"]{object-fit:contain}
+body[data-r34] .plc__c .pr__ph img[src*="perk-masibta"]{box-sizing:border-box;padding:18px 0 0;object-position:center bottom;-webkit-mask-image:radial-gradient(ellipse 58% 70% at 50% 58%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 58% 70% at 50% 58%,#000 70%,transparent 100%)}   /* (designer, 2026-12-23) a smaller cat, ears not cut; the photo's edges melt into the card */
+body[data-r34] .plc__c .pr__ph:has(img[src*="perk-masibta"]){background:linear-gradient(90deg,#5A5ADD,#9A6AE8)}   /* (designer, 2026-12-23) a smaller cat, so its ears are not cut at the top of the card */
 /* (designer, 2026-12-21) the passport, tighter: the question and the slider's amount share one row; Sol's estimate line goes;
    "הערכה בלבד…" stays under the button */
 .pp__row{display:contents}
