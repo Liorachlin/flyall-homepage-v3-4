@@ -2108,10 +2108,8 @@ body[data-r34] .sbox .field__tx small{display:block;margin-top:3px;font-size:12.
 body[data-r34] .sbox .field__go{width:48px;height:48px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-30px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{bottom:100px}
-/* ==== v3.4 round 4 (designer, 2026-12-23): after GetYourGuide. The field sits at the top of the photo, under the header;
+/* ==== v3.4 round 4 (designer, 2026-12-23): after GetYourGuide, the tabs only (the field stays under the photo):
    the products are folder tabs on the photo's bottom edge, the chosen one white and joined to the page under it ==== */
-body[data-r34]:not([data-user="member"][data-home="trip"]) .hero{height:400px}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__tx{top:136px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{bottom:74px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-62px;padding:0;filter:none}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox::after,body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox__edge{display:none}
@@ -2122,13 +2120,16 @@ body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selec
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"] svg{stroke:var(--v2-violet,#4B3BB0)}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[data-tab="car"][aria-selected]{color:rgba(255,255,255,.8)}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{position:absolute;top:10px;left:calc(50% - 52px);margin:0;padding:2px 6px;font-size:9.5px;text-shadow:none}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .spanel{position:absolute;top:-266px;right:0;left:0;margin:0}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field,body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field.is-sol{min-height:50px;padding:5px;padding-inline-start:18px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(8,10,24,.25)}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field__tx b{font-size:15.5px}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field__tx small{display:none}
-body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field__go{width:40px;height:40px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .spanel{position:static;margin:14px 0 0}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field,body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field.is-sol{min-height:60px;padding:5px;padding-inline-start:20px;border:1.5px solid transparent;border-radius:999px;background:linear-gradient(#fff,#fff) padding-box,var(--v2-grad) border-box;box-shadow:0 10px 26px rgba(58,26,124,.13)}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .search .parts{margin-top:22px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .search.search{background-image:none}   /* white under the tabs, so the chosen tab joins the page */
+/* v3.4 round 5 (designer, 2026-12-23): the join slide without the "כרטיס האשראי" label: title, then the social proof, then the join button */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__tag{display:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__tx{top:100px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__tx h2{order:1}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__proof{order:2;margin-top:10px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__join{order:3;margin-top:14px}
 /* 3. no shortcut tiles under the search box */
 body[data-r34] .qtiles{display:none!important}
 body[data-r34]:not([data-user="member"]) .search .parts{margin-top:40px}
