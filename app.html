@@ -2953,6 +2953,87 @@ body[data-rev="3.3"][data-user="guest"] #gather,body[data-rev="3.3"][data-user="
 .hsk .rsk__l{margin:0;height:13px}
 .hsk .rsk__l:first-child{height:18px}
 .hsk .rsk__l--pr{width:38%;height:22px}
+/* ===== v3.4 system pass (designer, 2026-12-23): "messy and inconsistent" -> one FlyAll type system across the page.
+   One font (Ploni). Three weights: 400 regular, 600 semibold, 700 bold (Ploni has no 500/800/900; they fell back anyway).
+   Scale, mobile:  display 26 | section title 20 | card title 16 | body 15 | meta 13 | label 12 | micro 11 | link 14 | button 17
+   Every rule here wins over the older rounds above, and only in v3.4. */
+body[data-r34]{--ds-font:'Ploni',system-ui,sans-serif;--ds-font-btn:'Ploni',system-ui,sans-serif}
+body[data-r34] :is(main,header,.hero,.search,section,footer) :not(svg):not(svg *){font-family:'Ploni',system-ui,sans-serif!important}
+/* display */
+body[data-r34] .hero__tx h2,body[data-r34] .as__h,body[data-r34] .coins__h{font-size:26px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:0!important}
+body[data-r34] .as__h,body[data-r34] .coins__h{font-weight:400!important}
+body[data-r34] .as__h b,body[data-r34] .coins__h b,body[data-r34] .coins__h .grad{font-weight:700!important}
+body[data-r34] .ast__t b{font-size:26px!important;font-weight:700!important;line-height:1.1!important}
+/* section titles */
+body[data-r34] .parts__h > b,body[data-r34] .perks__h32,body[data-r34] .mine__hd h2,body[data-r34] .g34__h,body[data-r34] .faq__h{font-size:20px!important;line-height:1.25!important;font-weight:700!important}
+body[data-r34] .faq__h,body[data-r34] .faq__h b{font-weight:700!important}
+body[data-r34] .parts__h > b em,body[data-r34] .faq__h b.grad{font-weight:700!important}
+/* subtitles under a section title, and body */
+body[data-r34] .solrec__sub,body[data-r34] .g34__p,body[data-r34] .as__o{font-size:14px!important;line-height:1.4!important;font-weight:400!important}
+body[data-r34] .faq__list details p,body[data-r34] .coins__p,body[data-r34] .hero__tx > p{font-size:15px!important;line-height:1.45!important;font-weight:400!important}
+/* card titles */
+body[data-r34] .pr__bd > b,body[data-r34] .uc__bd > b,body[data-r34] .vw > b,body[data-r34] .hd34__tx b,body[data-r34] .plc__join b{font-size:16px!important;line-height:1.3!important;font-weight:600!important}
+body[data-r34] .faq__list summary{font-size:16px!important;line-height:1.35!important;font-weight:600!important}
+body[data-r34] .field__tx b{font-size:16px!important;font-weight:600!important}
+body[data-r34] .hl__t{font-size:20px!important;font-weight:700!important}
+/* meta */
+body[data-r34] .pr__bd > small,body[data-r34] .uc__bd > small,body[data-r34] .vw > small,body[data-r34] .vw small bdi,body[data-r34] .hd34__tx small,body[data-r34] .plc__join small,body[data-r34] .hl__x small,body[data-r34] .hl__x em,body[data-r34] .field__tx small,body[data-r34] .scd__who small{font-size:13px!important;line-height:1.4!important;font-weight:400!important}
+body[data-r34] .g34__pts li{font-size:12px!important;font-weight:400!important}
+body[data-r34] .g34__pts b{font-size:14px!important;font-weight:700!important}
+body[data-r34] .jb34__say{font-size:13px!important;font-weight:400!important}
+body[data-r34] .jb34__say b{font-weight:700!important}
+body[data-r34] .ast__t span{font-size:15px!important;font-weight:400!important}
+body[data-r34] .ast__p{font-size:14px!important;font-weight:400!important}
+/* labels and micro */
+body[data-r34] .p__kind,body[data-r34] .hero__tag,body[data-r34] .hd34__tag,body[data-r34] .pp__lbl,body[data-r34] .cov,body[data-r34] .hero__c34g,body[data-r34] .jb34__buy{font-size:12px!important;font-weight:600!important;letter-spacing:.01em}
+body[data-r34] .ast__i span{font-size:13px!important;font-weight:600!important}
+body[data-r34] .tab__soon,body[data-r34] .g34__ill{font-size:11px!important;font-weight:600!important}
+body[data-r34] .g34__pr em{font-size:12px!important;font-weight:600!important}
+body[data-r34] .hero__c34g--wolt b{font-size:15px!important;font-weight:700!important}
+body[data-r34] .sbox .tab[aria-selected="false"]{font-weight:400!important}
+body[data-r34] .sbox .tab[aria-selected="true"]{font-weight:700!important}
+/* prices */
+body[data-r34] .uc__p,body[data-r34] .hl__pr{font-size:16px!important;font-weight:700!important}
+body[data-r34] .ast__p b,body[data-r34] .g34__pfa b{font-size:18px!important;font-weight:700!important}
+body[data-r34] .g34__pbk s{font-size:15px!important;font-weight:600!important}
+body[data-r34] .g34__bk{font-weight:700!important}
+/* links and buttons */
+body[data-r34] .shop34__more,body[data-r34] .hd34__go,body[data-r34] .hero__go,body[data-r34] .parts__more,body[data-r34] .g34__p button{font-size:14px!important;font-weight:600!important}
+body[data-r34] .hero__join,body[data-r34] .as__go,body[data-r34] .coins__cta{min-height:48px;font-size:17px!important;font-weight:600!important;line-height:1!important}
+body[data-r34] .hero__s--join .hero__join{padding:0 28px!important;height:48px}
+body[data-r34] .as__mark b{font-weight:700!important}
+/* --- cards: one pattern for every rail (deals, partners, add-ons, shop, recent searches): white, radius 22, 6px inset photo at radius 16, text inset 10, 16 below */
+body[data-r34] :is(.hd34__d,.pr.plc__c,.uc,.vw){padding:6px 6px 16px!important;border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 0 0 1px rgba(20,18,43,.05),0 8px 22px rgba(14,22,38,.08)!important}
+body[data-r34] :is(.hd34__ph,.pr__ph,.uc__ph,.vw__ph){border-radius:16px!important;overflow:hidden;margin:0 0 12px!important}
+body[data-r34] .hd34__ph{height:160px!important}
+body[data-r34] :is(.hd34__tx,.pr__bd,.vw){gap:4px!important}
+body[data-r34] .hd34__tx,body[data-r34] .pr__bd{padding:0 10px!important}
+body[data-r34] .uc__bd{padding:0 10px 0 48px!important;gap:4px!important}
+body[data-r34] .hd34__go{margin-top:8px!important}
+body[data-r34] .hd34__tag{top:10px!important;right:10px!important}
+/* --- section headers: the same title row everywhere, 14 above the content */
+body[data-r34] :is(.parts__h,.perks__h,.mine__hd){margin:0 4px 14px!important}
+body[data-r34] .solrec .parts__h{gap:4px}
+/* --- one vertical rhythm: 48 between any two sections, 14 between a title and what it titles */
+body[data-r34][data-user="guest"]:not([data-who="other"]) .g34{margin-top:48px!important;gap:48px!important}
+body[data-r34] #parts{margin-top:48px!important}
+body[data-r34] #mine{padding-bottom:0!important}
+body[data-r34] .solrec{margin-top:48px!important;margin-bottom:0!important}
+body[data-r34] #perks{padding-top:48px!important;padding-bottom:0!important}
+body[data-r34] #allstars{padding-top:48px!important}
+body[data-r34] #shop34{padding-top:48px!important;padding-bottom:0!important}
+body[data-r34] .faq{padding-top:48px!important;padding-bottom:0!important}
+body[data-r34] .faq__h{margin:0 4px 14px!important;text-align:start!important;display:block!important}
+body[data-r34] #coins{padding-top:48px!important}
+body[data-r34] #perks{margin-top:0!important}
+body[data-r34] #coins{padding-top:32px!important}
+body[data-r34] #mine{margin-top:0!important;padding-top:48px!important}
+body[data-r34] .search{padding-bottom:0!important}
+body[data-r34] #passport .sjoin{margin-top:16px!important}
+
+body[data-r34] .pp__q,body[data-r34] .pp__q .ng33{font-size:20px!important;line-height:1.25!important;font-weight:700!important}
+body[data-r34] .pp__amt{font-size:20px!important;font-weight:700!important}
+
 </style>
 </head>
 <body data-r34>
