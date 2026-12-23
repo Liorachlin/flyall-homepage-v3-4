@@ -3173,6 +3173,22 @@ body[data-r35] .cc35__fine{font-size:11px}
 
 body[data-r35] .cc35__f .cc35__l{align-self:flex-start!important}   /* ₪0 on the right, like the Wolt logo (designer, 2026-12-23) */
 body[data-r35][data-user="member"] #coins{display:none!important}
+/* signed in hero (designer, 2026-12-23): the points are a quiet line under the search, so the search stays the one strong action
+   (after Marriott Bonvoy's "Hi, Alex · 0 pts ›" strip) */
+body[data-r35] .hx35p{padding:4px 4px 0!important;border-radius:0!important;background:none!important;box-shadow:none!important;gap:10px!important}
+body[data-r35] .hx35p__i{width:32px!important;height:32px!important;border-radius:50%!important;background:#F1ECFF!important;color:#6B3FD9!important}
+body[data-r35] .hx35p__i svg{width:17px!important;height:17px!important}
+body[data-r35] .hx35p__t{flex-direction:row!important;align-items:baseline;flex-wrap:wrap;gap:0 5px!important}
+body[data-r35] .hx35p__t b{font:600 15px/1.3 'Ploni',system-ui,sans-serif!important}
+body[data-r35] .hx35p__t small{font:400 14px/1.3 'Ploni',system-ui,sans-serif!important}
+body[data-r35] .hx35p .hx35j{height:auto!important;padding:6px 0!important;background:none!important;box-shadow:none!important;border-radius:0!important;font:600 14px/1 'Ploni',system-ui,sans-serif!important;color:#6B3FD9!important;display:inline-flex;align-items:center;gap:2px}
+body[data-r35] .hx35p .hx35j svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body[data-r35] .hx35a{margin-top:14px!important}
+/* "נמשיך מאיפה שעצרת": a type label on every card (after Klook's recently viewed), and the photo fills the card, no empty space */
+body[data-r35] .mine__rail .vw__ph{flex:1 1 auto!important;height:auto!important;min-height:0;position:relative}
+body[data-r35] .mine__rail .vw{gap:4px!important;padding-bottom:16px!important}
+.vw__kind{display:block;margin-top:4px;padding-inline:10px;font:600 12px/1.2 'Ploni',system-ui,sans-serif;color:#6B3FD9}   /* above the title, as in Klook's recently viewed; the photo's corners keep the heart and the score */
+
 </style>
 </head>
 <body data-r34>
@@ -6400,7 +6416,7 @@ void main(){
   const a = document.createElement('div'); a.className = 'hx35a';
   a.innerHTML = '<div class="hx35g"><button type="button" class="hx35j" data-hx="join">מצטרפים ל־FlyAll</button></div>'
     + '<div class="hx35p" data-hx="pts"><span class="hx35p__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span>'
-    + '<span class="hx35p__t"><b>18,500 נקודות</b><small>מחכות לחופשה הבאה שלך</small></span><button type="button" class="hx35j" data-hx="use">למימוש</button></div>';
+    + '<span class="hx35p__t"><b>18,500 נקודות</b><small>מחכות לחופשה הבאה שלך</small></span><button type="button" class="hx35j" data-hx="use">למימוש<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>';
   sbox.after(a);
   const jg = a.querySelector('.hx35g'), pts = a.querySelector('[data-hx="pts"]');
   a.querySelector('[data-hx="join"]').addEventListener('click', () => { const j = document.getElementById('joinBtn'); if (j) j.click(); });
@@ -6418,6 +6434,12 @@ void main(){
     at.after(g34); g34.after(as); as.after(sr); sr.after(pk); pk.after(sh);
     const co = $('coins'); if (co) sh.after(co);                 // the falling points close the page, signed out only (designer, 2026-12-23)
   };
+  /* a type label on each "נמשיך מאיפה שעצרת" card (designer, 2026-12-23) */
+  const KIND = { 'קופנהגן': 'מלונות', 'Garden Pool Resort': 'מלון', 'ביוון': 'חבילת נופש', 'The Quiet House': 'מלון', 'ניו יורק': 'טיסה', 'Central Plaza': 'מלון', 'בתאילנד': 'חבילת נופש' };
+  document.querySelectorAll('.mine__blk--cont .vw').forEach(v => { const l = (v.querySelector('.vw__open') || {}).getAttribute?.('aria-label') || '', k = Object.keys(KIND).find(x => l.includes(x)), ph = v.querySelector('.vw__ph');
+    if (!k || !ph || v.querySelector('.vw__kind')) return; const t = document.createElement('span'); t.className = 'vw__kind'; t.textContent = KIND[k]; const tb = v.querySelector(':scope > b'); if (tb) tb.before(t); else ph.after(t);
+    if (KIND[k] === 'טיסה') v.querySelectorAll('small').forEach(sm => sm.innerHTML = sm.innerHTML.replace('אורחים', 'נוסעים'));
+    if (KIND[k] === 'מלון') { const sm = v.querySelector(':scope > small'); if (sm && sm.firstChild && sm.firstChild.nodeType === 3) sm.firstChild.textContent = sm.firstChild.textContent.replace('מלון', '').trim() + ' '; } });
   const prev = window.__placePerks; window.__placePerks = () => { if (prev) prev(); place(); };
   addEventListener('flyall:ver', () => setTimeout(place, 0)); place();
   new MutationObserver(() => setTimeout(place, 0)).observe(b, { attributes: true, attributeFilter: ['data-user'] });
