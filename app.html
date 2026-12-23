@@ -2059,6 +2059,22 @@ body[data-rev="3.3"][data-user="guest"] .faq{position:static;margin-top:0;paddin
 [data-rev="3.3"] .hero{height:100svh}   /* (designer, 2026-12-17) the photo fills the first screen; its line stays at the top */
 [data-rev="3.3"] .sbox{margin-top:-134px}
 [data-rev="3.3"] .hero__lead{display:none}   /* the join slide: heading, button and the members line only (designer, 2026-12-21) */
+/* ==== v3.4 (designer, 2026-12-23): a compact opening. The changing photos keep everything (label, title, text, button, members line,
+   dots) but smaller and tighter, so the search box, the shortcuts and the benefits row show on the first screen ==== */
+/* every v3.4 rule starts with body[data-r34], one step stronger than the v3.3 rules it changes, wherever they sit in the file. A member's countdown opening (data-home="trip") keeps its full height: the trip card lives in the photo */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero{height:330px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__tx{top:74px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__tag{padding:5px 10px;font-size:11.5px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__tx h2{margin-top:8px;font-size:24px;line-height:1.1}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__tx p{margin-top:5px;font-size:13.5px;line-height:1.35}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__go{height:38px;min-width:0;margin-top:10px;padding:0 18px;border-radius:12px;font-size:14px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s--join .hero__join{margin-top:10px;padding:11px 20px;font-size:15px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__proof{margin-top:8px;gap:8px;font-size:12.5px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__faces img{width:24px;height:24px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{bottom:52px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__s::after{background:linear-gradient(180deg,rgba(8,10,24,.68) 0%,rgba(8,10,24,.56) 60%,rgba(8,10,24,.42) 100%)}   /* darker at the bottom: the members line sits low on the photo now */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .search .parts{margin-top:44px}   /* the benefits row a step closer to the shortcuts, so it shows whole on the first screen */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-44px}
 /* ---------- v3.3 (designer, 2026-12-21): a third visitor, "אחר". The opening is the signed-out one; under the search box two
    shortcuts, Sol and "תגלו יעדים", which opens the globe. Sol's bubble is on the globe only (designer, 2026-12-21) ---------- */
 .qt[data-qt="globe"]{display:none}
@@ -5268,7 +5284,7 @@ document.querySelector('.foot').addEventListener('click', e => { if (e.target.cl
     hs.forEach(s => s.classList.toggle('is-on', s === L[hi])); hd.forEach((d, k) => { d.hidden = !L.includes(hs[k]); d.setAttribute('aria-pressed', hs[k] === L[hi]); }); heroDots(); };
   /* v3.3 (designer, 2026-12-17): the dots sit 24 under the slide's button, wherever its text ends */
   const heroDots = () => { const d = document.querySelector('.hero__dots'); if (document.body.dataset.rev !== '3.3') { d.style.top = ''; return; }
-    const b = [...document.querySelectorAll('.hero__s.is-on .hero__tx')].find(t => t.offsetHeight); /* v3.3: a slide holds a guest and a member text, one shown */ if (!b) return; d.style.top = (b.offsetTop + b.offsetHeight + 24) + 'px'; };
+    const b = [...document.querySelectorAll('.hero__s.is-on .hero__tx')].find(t => t.offsetHeight); /* v3.3: a slide holds a guest and a member text, one shown */ if (!b) return; d.style.top = (b.offsetTop + b.offsetHeight + ('r34' in document.body.dataset ? 12 : 24)) + 'px'; };
   addEventListener('resize', heroDots);
   /* (designer, 2026-12-20) signed out, the card's slide (the first) stays twice as long, 11s, before the campaigns start turning every 5.5s */
   const heroRun = () => { clearTimeout(hT); if (matchMedia('(prefers-reduced-motion: reduce)').matches || !hSeen || document.body.dataset.ver !== '3.2') return;
