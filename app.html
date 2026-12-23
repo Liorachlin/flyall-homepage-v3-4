@@ -2091,6 +2091,23 @@ body[data-r34] .tab__soon{display:inline-block}
 body[data-r34] .sbox .tab[data-tab="car"]{opacity:.7}
 body[data-r34] .sbox .spanel{margin-top:2px}
 body[data-r34] .sbox .field,body[data-r34] .sbox .field.is-sol{min-height:64px}
+/* ==== v3.4 round 3 (designer, 2026-12-23): the search as chips on the photo over one round field (option B, after Qantas and Booking.com) ==== */
+body[data-r34] .sbox .tabs{position:absolute;bottom:calc(100% + 12px);right:0;left:0;justify-content:space-between;gap:4px;padding:0;margin:0;overflow-x:auto;scrollbar-width:none}
+body[data-r34] .sbox .tab[aria-selected]{flex:none;flex-direction:row;gap:5px;padding:7px 9px;border-radius:999px;background:rgba(14,14,30,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);font:500 13px/1 var(--ds-font);color:#fff}
+body[data-r34] .sbox .tab[aria-selected] svg{width:14px;height:14px;stroke:#fff}
+body[data-r34] .sbox .tab[aria-selected="true"]{background:#fff;box-shadow:none;color:var(--v2-ink,#14122B);font-weight:600}
+body[data-r34] .sbox .tab[aria-selected="true"] svg{stroke:var(--v2-violet,#4B3BB0)}
+body[data-r34] .sbox .tab[data-tab="car"][aria-selected]{opacity:1;color:rgba(255,255,255,.8)}
+body[data-r34] .sbox .tab .tab__soon{position:static;margin-inline-start:2px;padding:3px 6px;font-size:10px}
+body[data-r34] .sbox{padding:6px}
+body[data-r34] .sbox::after,body[data-r34] .sbox__edge{border-radius:999px}
+body[data-r34] .sbox .spanel{margin-top:0}
+body[data-r34] .sbox .field,body[data-r34] .sbox .field.is-sol{min-height:60px;padding:6px;padding-inline-start:20px;border-radius:999px}
+body[data-r34] .sbox .field__tx b{font-size:17px}
+body[data-r34] .sbox .field__tx small{display:block;margin-top:3px;font-size:12.5px;color:var(--v2-ink-2)}
+body[data-r34] .sbox .field__go{width:48px;height:48px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-30px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{bottom:100px}
 /* 3. no shortcut tiles under the search box */
 body[data-r34] .qtiles{display:none!important}
 body[data-r34]:not([data-user="member"]) .search .parts{margin-top:40px}
@@ -3638,7 +3655,9 @@ body[data-rev="3.3"][data-user="guest"] #gather,body[data-rev="3.3"][data-user="
   /* ---- the page field ---- */
   const field = $('#field'), fieldTx = $('#fieldTx');
   function hint() {
+    if (product === 'flights' && 'r34' in document.body.dataset) return ['חיפוש טיסות', 'לאן טסים? עיר או שדה תעופה'];
     if (product !== 'hotels') return PRODUCTS[product].hint;
+    if (!SR.dest && 'r34' in document.body.dataset) return ['חיפוש מלונות', 'יעד, מלון או אזור'];
     if (!SR.dest) return document.body.dataset.ver === '3.2' && document.body.dataset.sform === 'clean' ? ['לאן נוסעים?', document.body.dataset.rev === '3.3' ? '' : 'מלונות, טיסות, חבילות חוויה ורכב'] : PRODUCTS.hotels.hint;   // the clean box speaks for every product (2026-11-29)
     const d = dest(SR.dest).name;
     if (!(SR.din && SR.dout)) return [d, 'תאריכים ואורחים'];
@@ -3932,7 +3951,7 @@ body[data-rev="3.3"][data-user="guest"] #gather,body[data-rev="3.3"][data-user="
   const prodHTML = () => `${headHTML('מה מזמינים?')}${hostHTML('היי! מה מזמינים הפעם?')}<ul class="prods" role="list">${['hotels', 'flights', 'exp', 'car'].map(id => {
     const t = document.querySelector(`.tab[data-tab="${id}"] svg`);
     return `<li><button type="button" class="prod ${id === 'car' ? 'is-soon' : ''}" data-act="pickprod" data-p="${id}">${t ? t.outerHTML : ''}<span><b>${PRODUCTS[id].name}</b><small>${PROD_LINE[id]}</small></span>${ico('chevL')}</button></li>`; }).join('')}</ul>`;
-  const cleanBox = () => document.body.dataset.ver === '3.2' && document.body.dataset.sform === 'clean';
+  const cleanBox = () => document.body.dataset.ver === '3.2' && document.body.dataset.sform === 'clean' && !('r34' in document.body.dataset);   // v3.4: the chips on the photo already pick the product
   function sheetHTML() {
     if (cleanBox() && SR.stage === 0) return prodHTML();
     if (product !== 'hotels') {
