@@ -2108,6 +2108,27 @@ body[data-r34] .sbox .field__tx small{display:block;margin-top:3px;font-size:12.
 body[data-r34] .sbox .field__go{width:48px;height:48px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-30px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{bottom:100px}
+/* ==== v3.4 round 4 (designer, 2026-12-23): after GetYourGuide. The field sits at the top of the photo, under the header;
+   the products are folder tabs on the photo's bottom edge, the chosen one white and joined to the page under it ==== */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero{height:400px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__tx{top:136px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .hero__cr{bottom:74px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-62px;padding:0;filter:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox::after,body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox__edge{display:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tabs{position:static;display:flex!important;justify-content:space-between;gap:0;height:62px;margin:0 -16px;padding:0 6px;overflow:visible}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected]{flex:1 1 0;flex-direction:column;justify-content:center;gap:6px;padding:0;border-radius:18px 18px 0 0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;font:500 13px/1 var(--ds-font);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] svg{width:19px;height:19px;stroke:#fff}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]{background:#fff;color:var(--v2-ink,#14122B);font-weight:600;text-shadow:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"] svg{stroke:var(--v2-violet,#4B3BB0)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[data-tab="car"][aria-selected]{color:rgba(255,255,255,.8)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{position:absolute;top:10px;left:calc(50% - 52px);margin:0;padding:2px 6px;font-size:9.5px;text-shadow:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .spanel{position:absolute;top:-266px;right:0;left:0;margin:0}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field,body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field.is-sol{min-height:50px;padding:5px;padding-inline-start:18px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(8,10,24,.25)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field__tx b{font-size:15.5px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field__tx small{display:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .field__go{width:40px;height:40px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .search .parts{margin-top:22px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .search.search{background-image:none}   /* white under the tabs, so the chosen tab joins the page */
 /* 3. no shortcut tiles under the search box */
 body[data-r34] .qtiles{display:none!important}
 body[data-r34]:not([data-user="member"]) .search .parts{margin-top:40px}
