@@ -2146,6 +2146,14 @@ body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selec
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[data-tab="car"][aria-selected]{color:var(--v2-ink-2,#5A6272)}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .spanel{margin-top:12px}
 body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{top:-16px;left:50%;transform:translateX(-50%);padding:2px 7px;background:var(--v2-violet,#4B3BB0);font-size:10.5px}   /* solid violet: white on it is 8.2:1 */
+/* v3.4 round 7 (designer, 2026-12-23): each tab in a box with rounded corners and a very light stroke, after Booking.com; the chosen one tinted violet */
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox{margin-top:-124px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tabs{height:60px;gap:8px;padding:0 16px}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected]{gap:5px;border:1px solid rgba(20,18,43,.1);border-radius:14px;background:rgba(255,255,255,.78)}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]{border-color:#CFC6F5;background:#F5F2FF}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected="true"]::after{display:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .sbox .tab[aria-selected] .tab__soon{top:-8px;left:-4px;transform:none}
+body[data-r34]:not([data-user="member"][data-home="trip"]) .search .parts{margin-top:48px}   /* (designer, 2026-12-23) more air between the search and "עוד בכסף FlyAll שלך" */
 /* 3. no shortcut tiles under the search box */
 body[data-r34] .qtiles{display:none!important}
 body[data-r34]:not([data-user="member"]) .search .parts{margin-top:40px}
